@@ -1,0 +1,61 @@
+name: versions
+# Keeps versions.json in step with each package's registry (scripts/versions.mjs), hourly and on demand after a release.
+# It commits only when a version rose; a registry that does not answer keeps its last good value and is named in the
+# log. The push uses the job's own token, which starts no other workflow, so the leak check runs here before it.
+# A run that fails (a chip that will not move by itself, a broken versions.json, a refused push) opens one issue.
+on:
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: versions
+  cancel-in-progress: false
+jobs:
+  versions:
+    # Main of this repository only: a dispatch on another branch would push that branch's commits to main.
+    if: github.repository == 'carbium-sh/.github' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - run: node --test scripts/versions.test.mjs
+      # Exit 1 after writing what rose when a chip will not move by itself; the commit below still runs.
+      - id: read
+        run: node scripts/versions.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit versions.json when a version rose
+        if: ${{ !cancelled() && steps.read.outcome != 'skipped' }}
+        run: |
+          git add versions.json
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "versions.json: $(node -p 'Object.entries(require("./versions.json").versions).map(([c, v]) => c + " " + v).join(", ")')"
+          scripts/leak-check.sh HEAD
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+        env:
+          GH_TOKEN: ${{ github.token }}
+  report:
+    # A scheduled run that failed opens one issue, or adds to the one already open.
+    needs: [versions]
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - run: |
+          title='The scheduled versions run failed'
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then gh issue comment "$open" --repo "$GITHUB_REPOSITORY" --body "Failed again: $RUN_URL"
+          else gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$RUN_URL"; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

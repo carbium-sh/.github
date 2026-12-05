@@ -6,6 +6,7 @@
 !/brand/
 !/scripts/
 !/hooks/
+!/versions.json
 !/SECURITY.md
 
 # Denies last (they win over the allows above).
