@@ -1,15 +1,15 @@
 {
- "changed": "2026-12-14T00:40:11Z",
+ "changed": "2026-12-14T11:31:43Z",
  "versions": {
-  "typescript": "0.2.1",
-  "python": "0.2.1",
-  "rust": "0.2.1",
-  "go": "0.2.1",
-  "cli": "0.2.1",
+  "typescript": "0.2.2",
+  "python": "0.2.2",
+  "rust": "0.2.2",
+  "go": "0.2.2",
+  "cli": "0.2.2",
   "mcp": "0.1.7",
   "claude": "0.1.13",
   "cursor": "0.1.13",
   "codex": "0.1.13",
-  "starters": "0.1.2"
+  "starters": "0.1.3"
  }
 }
