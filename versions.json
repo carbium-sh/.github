@@ -1,7 +1,7 @@
 {
- "changed": "2026-12-24T19:11:53Z",
+ "changed": "2026-12-24T22:58:03Z",
  "versions": {
-  "typescript": "0.2.7",
+  "typescript": "0.2.8",
   "python": "0.2.6",
   "rust": "0.2.6",
   "go": "0.2.5",
