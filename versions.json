@@ -1,5 +1,5 @@
 {
- "changed": "2026-12-24T22:58:03Z",
+ "changed": "2026-12-24T23:44:06Z",
  "versions": {
   "typescript": "0.2.8",
   "python": "0.2.6",
@@ -10,6 +10,6 @@
   "claude": "0.1.19",
   "cursor": "0.1.19",
   "codex": "0.1.19",
-  "starters": "0.1.3"
+  "starters": "0.1.4"
  }
 }
