@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Keeps versions.json at the root of this repository in step with each package's own registry: one version per chip
-// of the SDK page, read from npm, PyPI, crates.io, the Go proxy and GitHub releases.
+// of the SDK page, read from npm, PyPI, crates.io, the Go proxy, Open VSX and GitHub releases.
 // A source that does not answer, or answers something that is not a plain x.y.z version, keeps the last good value; a
 // version lower than the stored one is refused (a registry glitch must not move a chip back). The file is written only
 // when a version rose and every chip has one, with "changed" set to that moment; an unchanged run writes nothing. Each
@@ -22,6 +22,8 @@ export const SOURCES = [
   { chips: ['go'], url: 'https://proxy.golang.org/github.com/carbium-sh/carbium-go/@latest', pick: (j) => j?.Version },
   { chips: ['cli'], ...npm('carbium') },
   { chips: ['mcp'], ...npm('@carbium/mcp') },
+  { chips: ['ai-sdk'], ...npm('@carbium/ai-sdk') },
+  { chips: ['vscode'], url: 'https://open-vsx.org/api/carbium/carbium', pick: (j) => j?.version },
   { chips: ['claude', 'cursor', 'codex'], url: 'https://api.github.com/repos/carbium-sh/skills/releases/latest', pick: (j) => j?.tag_name, github: true },
   { chips: ['starters'], ...npm('create-carbium-app') },
 ]

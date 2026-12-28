@@ -16,10 +16,12 @@ const ANSWERS = {
   'proxy.golang.org/github.com/carbium-sh/carbium-go/@latest': { Version: 'v0.1.4' },
   'registry.npmjs.org/carbium': { 'dist-tags': { latest: '0.1.7' } },
   'registry.npmjs.org/@carbium%2fmcp': { 'dist-tags': { latest: '0.1.6' } },
+  'registry.npmjs.org/@carbium%2fai-sdk': { 'dist-tags': { latest: '0.1.3' } },
+  'open-vsx.org/api/carbium/carbium': { version: '0.2.2' },
   'api.github.com/repos/carbium-sh/skills/releases/latest': { tag_name: 'v0.1.9' },
   'registry.npmjs.org/create-carbium-app': { 'dist-tags': { latest: '0.1.2' } },
 }
-const TODAY = { typescript: '0.1.10', python: '0.1.4', rust: '0.1.3', go: '0.1.4', cli: '0.1.7', mcp: '0.1.6', claude: '0.1.9', cursor: '0.1.9', codex: '0.1.9', starters: '0.1.2' }
+const TODAY = { typescript: '0.1.10', python: '0.1.4', rust: '0.1.3', go: '0.1.4', cli: '0.1.7', mcp: '0.1.6', 'ai-sdk': '0.1.3', vscode: '0.2.2', claude: '0.1.9', cursor: '0.1.9', codex: '0.1.9', starters: '0.1.2' }
 
 /** A fetch that answers from ANSWERS, with per-host overrides: a value to answer, a status number, or an Error to throw. */
 function stub(overrides = {}) {
